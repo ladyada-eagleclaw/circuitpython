@@ -1,0 +1,648 @@
+# STM32U5A5QJIxQ UFBGA132 package pin map.
+# Source: STMicroelectronics/STM32_open_pin_data, commit
+# 45c04599e2e0a788c5ed9b6218dc5a28a36041f7, mcu/STM32U5A5QJIxQ.xml.
+# https://github.com/STMicroelectronics/STM32_open_pin_data/blob/45c04599e2e0a788c5ed9b6218dc5a28a36041f7/mcu/STM32U5A5QJIxQ.xml
+#
+# The 132 present balls are numbered sequentially in row-major order.
+# Power, reset and analog-only balls leave gaps; all 106 GPIOs are mapped.
+# GPIO numbers use the hardware port index (A=0, B=1, ..., H=7) * 32
+# plus the pin number, independent of which GPIO controllers are enabled.
+
+name = "stm32u5a5qjixq_ufbga132"
+socs = ["SOC_STM32U5A5XX"]
+
+[[pins]]
+pin = 1
+ball = "A1"
+pad_name = "PE5"
+gpio = 133
+
+[[pins]]
+pin = 2
+ball = "A2"
+pad_name = "PE3"
+gpio = 131
+
+[[pins]]
+pin = 3
+ball = "A3"
+pad_name = "PE1"
+gpio = 129
+
+[[pins]]
+pin = 4
+ball = "A4"
+pad_name = "PB9"
+gpio = 41
+
+[[pins]]
+pin = 5
+ball = "A5"
+pad_name = "PB6"
+gpio = 38
+
+[[pins]]
+pin = 6
+ball = "A6"
+pad_name = "PG12"
+gpio = 204
+
+[[pins]]
+pin = 7
+ball = "A7"
+pad_name = "PD6"
+gpio = 102
+
+[[pins]]
+pin = 8
+ball = "A8"
+pad_name = "PD5"
+gpio = 101
+
+[[pins]]
+pin = 9
+ball = "A9"
+pad_name = "PD2"
+gpio = 98
+
+[[pins]]
+pin = 10
+ball = "A10"
+pad_name = "PC11"
+gpio = 75
+
+[[pins]]
+pin = 11
+ball = "A11"
+pad_name = "PA15"
+gpio = 15
+
+[[pins]]
+pin = 14
+ball = "B2"
+pad_name = "PE4"
+gpio = 132
+
+[[pins]]
+pin = 15
+ball = "B3"
+pad_name = "PE2"
+gpio = 130
+
+[[pins]]
+pin = 17
+ball = "B5"
+pad_name = "PH3"
+gpio = 227
+
+[[pins]]
+pin = 18
+ball = "B6"
+pad_name = "PB4"
+gpio = 36
+
+[[pins]]
+pin = 19
+ball = "B7"
+pad_name = "PG9"
+gpio = 201
+
+[[pins]]
+pin = 20
+ball = "B8"
+pad_name = "PD4"
+gpio = 100
+
+[[pins]]
+pin = 21
+ball = "B9"
+pad_name = "PD1"
+gpio = 97
+
+[[pins]]
+pin = 22
+ball = "B10"
+pad_name = "PC12"
+gpio = 76
+
+[[pins]]
+pin = 23
+ball = "B11"
+pad_name = "PC10"
+gpio = 74
+
+[[pins]]
+pin = 24
+ball = "B12"
+pad_name = "PA12"
+gpio = 12
+
+[[pins]]
+pin = 25
+ball = "C1"
+pad_name = "PC14"
+gpio = 78
+
+[[pins]]
+pin = 26
+ball = "C2"
+pad_name = "PE6"
+gpio = 134
+
+[[pins]]
+pin = 27
+ball = "C3"
+pad_name = "PC13"
+gpio = 77
+
+[[pins]]
+pin = 28
+ball = "C4"
+pad_name = "PE0"
+gpio = 128
+
+[[pins]]
+pin = 29
+ball = "C5"
+pad_name = "PB8"
+gpio = 40
+
+[[pins]]
+pin = 30
+ball = "C6"
+pad_name = "PB3"
+gpio = 35
+
+[[pins]]
+pin = 31
+ball = "C7"
+pad_name = "PG10"
+gpio = 202
+
+[[pins]]
+pin = 32
+ball = "C8"
+pad_name = "PD3"
+gpio = 99
+
+[[pins]]
+pin = 33
+ball = "C9"
+pad_name = "PD0"
+gpio = 96
+
+[[pins]]
+pin = 34
+ball = "C10"
+pad_name = "PA13"
+gpio = 13
+
+[[pins]]
+pin = 35
+ball = "C11"
+pad_name = "PA14"
+gpio = 14
+
+[[pins]]
+pin = 36
+ball = "C12"
+pad_name = "PA11"
+gpio = 11
+
+[[pins]]
+pin = 37
+ball = "D1"
+pad_name = "PC15"
+gpio = 79
+
+[[pins]]
+pin = 38
+ball = "D2"
+pad_name = "PF0"
+gpio = 160
+
+[[pins]]
+pin = 39
+ball = "D3"
+pad_name = "PF3"
+gpio = 163
+
+[[pins]]
+pin = 41
+ball = "D5"
+pad_name = "PB7"
+gpio = 39
+
+[[pins]]
+pin = 42
+ball = "D6"
+pad_name = "PB5"
+gpio = 37
+
+[[pins]]
+pin = 43
+ball = "D7"
+pad_name = "PD7"
+gpio = 103
+
+[[pins]]
+pin = 46
+ball = "D10"
+pad_name = "PA9"
+gpio = 9
+
+[[pins]]
+pin = 47
+ball = "D11"
+pad_name = "PA10"
+gpio = 10
+
+[[pins]]
+pin = 48
+ball = "D12"
+pad_name = "PA8"
+gpio = 8
+
+[[pins]]
+pin = 49
+ball = "E1"
+pad_name = "PF2"
+gpio = 162
+
+[[pins]]
+pin = 50
+ball = "E2"
+pad_name = "PF1"
+gpio = 161
+
+[[pins]]
+pin = 51
+ball = "E3"
+pad_name = "PF4"
+gpio = 164
+
+[[pins]]
+pin = 54
+ball = "E10"
+pad_name = "PC7"
+gpio = 71
+
+[[pins]]
+pin = 55
+ball = "E11"
+pad_name = "PC9"
+gpio = 73
+
+[[pins]]
+pin = 56
+ball = "E12"
+pad_name = "PC8"
+gpio = 72
+
+[[pins]]
+pin = 57
+ball = "F1"
+pad_name = "PH0"
+gpio = 224
+
+[[pins]]
+pin = 58
+ball = "F2"
+pad_name = "PF5"
+gpio = 165
+
+[[pins]]
+pin = 59
+ball = "F3"
+pad_name = "PC2"
+gpio = 66
+
+[[pins]]
+pin = 60
+ball = "F4"
+pad_name = "PC3"
+gpio = 67
+
+[[pins]]
+pin = 63
+ball = "F9"
+pad_name = "PG6"
+gpio = 198
+
+[[pins]]
+pin = 64
+ball = "F10"
+pad_name = "PG7"
+gpio = 199
+
+[[pins]]
+pin = 65
+ball = "F11"
+pad_name = "PC6"
+gpio = 70
+
+[[pins]]
+pin = 66
+ball = "F12"
+pad_name = "PG8"
+gpio = 200
+
+[[pins]]
+pin = 67
+ball = "G1"
+pad_name = "PH1"
+gpio = 225
+
+[[pins]]
+pin = 69
+ball = "G3"
+pad_name = "PC1"
+gpio = 65
+
+[[pins]]
+pin = 70
+ball = "G4"
+pad_name = "PA1"
+gpio = 1
+
+[[pins]]
+pin = 73
+ball = "G9"
+pad_name = "PG4"
+gpio = 196
+
+[[pins]]
+pin = 74
+ball = "G10"
+pad_name = "PG2"
+gpio = 194
+
+[[pins]]
+pin = 75
+ball = "G11"
+pad_name = "PG3"
+gpio = 195
+
+[[pins]]
+pin = 76
+ball = "G12"
+pad_name = "PG5"
+gpio = 197
+
+[[pins]]
+pin = 78
+ball = "H2"
+pad_name = "PC0"
+gpio = 64
+
+[[pins]]
+pin = 82
+ball = "H10"
+pad_name = "PD14"
+gpio = 110
+
+[[pins]]
+pin = 83
+ball = "H11"
+pad_name = "PD13"
+gpio = 109
+
+[[pins]]
+pin = 84
+ball = "H12"
+pad_name = "PD15"
+gpio = 111
+
+[[pins]]
+pin = 86
+ball = "J2"
+pad_name = "PA0"
+gpio = 0
+
+[[pins]]
+pin = 87
+ball = "J3"
+pad_name = "PC5"
+gpio = 69
+
+[[pins]]
+pin = 89
+ball = "J5"
+pad_name = "PF14"
+gpio = 174
+
+[[pins]]
+pin = 90
+ball = "J6"
+pad_name = "PE8"
+gpio = 136
+
+[[pins]]
+pin = 91
+ball = "J7"
+pad_name = "PE10"
+gpio = 138
+
+[[pins]]
+pin = 92
+ball = "J8"
+pad_name = "PE12"
+gpio = 140
+
+[[pins]]
+pin = 94
+ball = "J10"
+pad_name = "PD9"
+gpio = 105
+
+[[pins]]
+pin = 95
+ball = "J11"
+pad_name = "PD11"
+gpio = 107
+
+[[pins]]
+pin = 96
+ball = "J12"
+pad_name = "PD12"
+gpio = 108
+
+[[pins]]
+pin = 98
+ball = "K2"
+pad_name = "PA2"
+gpio = 2
+
+[[pins]]
+pin = 99
+ball = "K3"
+pad_name = "PA7"
+gpio = 7
+
+[[pins]]
+pin = 100
+ball = "K4"
+pad_name = "PB2"
+gpio = 34
+
+[[pins]]
+pin = 101
+ball = "K5"
+pad_name = "PF11"
+gpio = 171
+
+[[pins]]
+pin = 102
+ball = "K6"
+pad_name = "PG1"
+gpio = 193
+
+[[pins]]
+pin = 103
+ball = "K7"
+pad_name = "PE7"
+gpio = 135
+
+[[pins]]
+pin = 104
+ball = "K8"
+pad_name = "PE14"
+gpio = 142
+
+[[pins]]
+pin = 105
+ball = "K9"
+pad_name = "PB10"
+gpio = 42
+
+[[pins]]
+pin = 106
+ball = "K10"
+pad_name = "PB13"
+gpio = 45
+
+[[pins]]
+pin = 107
+ball = "K11"
+pad_name = "PB14"
+gpio = 46
+
+[[pins]]
+pin = 108
+ball = "K12"
+pad_name = "PB15"
+gpio = 47
+
+[[pins]]
+pin = 109
+ball = "L1"
+pad_name = "PA3"
+gpio = 3
+
+[[pins]]
+pin = 110
+ball = "L2"
+pad_name = "PA6"
+gpio = 6
+
+[[pins]]
+pin = 111
+ball = "L3"
+pad_name = "PA4"
+gpio = 4
+
+[[pins]]
+pin = 112
+ball = "L4"
+pad_name = "PB1"
+gpio = 33
+
+[[pins]]
+pin = 113
+ball = "L5"
+pad_name = "PF12"
+gpio = 172
+
+[[pins]]
+pin = 114
+ball = "L6"
+pad_name = "PF15"
+gpio = 175
+
+[[pins]]
+pin = 115
+ball = "L7"
+pad_name = "PE11"
+gpio = 139
+
+[[pins]]
+pin = 116
+ball = "L8"
+pad_name = "PE15"
+gpio = 143
+
+[[pins]]
+pin = 117
+ball = "L9"
+pad_name = "PB11"
+gpio = 43
+
+[[pins]]
+pin = 119
+ball = "L11"
+pad_name = "PB12"
+gpio = 44
+
+[[pins]]
+pin = 120
+ball = "L12"
+pad_name = "PD8"
+gpio = 104
+
+[[pins]]
+pin = 121
+ball = "M1"
+pad_name = "PA5"
+gpio = 5
+
+[[pins]]
+pin = 123
+ball = "M3"
+pad_name = "PC4"
+gpio = 68
+
+[[pins]]
+pin = 124
+ball = "M4"
+pad_name = "PB0"
+gpio = 32
+
+[[pins]]
+pin = 125
+ball = "M5"
+pad_name = "PF13"
+gpio = 173
+
+[[pins]]
+pin = 126
+ball = "M6"
+pad_name = "PG0"
+gpio = 192
+
+[[pins]]
+pin = 127
+ball = "M7"
+pad_name = "PE9"
+gpio = 137
+
+[[pins]]
+pin = 128
+ball = "M8"
+pad_name = "PE13"
+gpio = 141
+
+[[pins]]
+pin = 132
+ball = "M12"
+pad_name = "PD10"
+gpio = 106

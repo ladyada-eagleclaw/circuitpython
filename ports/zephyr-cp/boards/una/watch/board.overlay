@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: MIT */
+#include "../../../app.overlay"
+
+&flash0 {
+	partitions {
+		/* Keep CIRCUITPY and Zephyr settings in internal flash.
+		 * The watch's eMMC holds stock applications and user data. */
+		fatfs_partition: partition@300000 {
+			compatible = "zephyr,mapped-partition";
+			label = "fatfs";
+			reg = <0x300000 DT_SIZE_K(992)>;
+		};
+
+		storage_partition: partition@3f8000 {
+			compatible = "zephyr,mapped-partition";
+			label = "storage";
+			reg = <0x3f8000 DT_SIZE_K(32)>;
+		};
+	};
+};

@@ -81,6 +81,14 @@ config IOBROKER_PACKAGE_MCXN947_VNL
 	  which Zephyr orders as MCXN947VNL. 100 pins, 78 routable GPIOs,
 	  numbered as the datasheet numbers the pins.
 
+config IOBROKER_PACKAGE_STM32U5A5QJIXQ_UFBGA132
+	bool "STM32U5A5QJIxQ UFBGA132"
+	depends on SOC_STM32U5A5XX
+	help
+	  UFBGA132 package pin map for the STM32U5A5QJIxQ. 132 balls,
+	  106 GPIOs, numbered sequentially in row-major order. Boards must
+	  select this package explicitly; other STM32U5A5 packages differ.
+
 choice IOBROKER_PACKAGE
 	default IOBROKER_PACKAGE_NRF54L15_QFN48 if SOC_NRF54L15 || SOC_NRF54L10 || SOC_NRF54L05
 	default IOBROKER_PACKAGE_NRF54LM20_CSP98 if SOC_NRF54LM20A || SOC_NRF54LM20B

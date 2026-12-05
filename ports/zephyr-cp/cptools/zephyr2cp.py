@@ -1327,6 +1327,13 @@ def zephyr_dts_to_cp_board(board_id, portdir, builddir, zephyrbuilddir, mpconfig
         if match:
             port_indexes[label] = int(match.group(1))
             used_indexes.add(port_indexes[label])
+        elif re.fullmatch(r"gpio[a-k]", label) and "st,stm32-gpio" in (
+            device_tree.label2node[label].props["compatible"].to_strings()
+        ):
+            # STM32 package maps number ports A, B, ... even if an earlier
+            # port is missing or disabled in this board's devicetree.
+            port_indexes[label] = ord(label[-1]) - ord("a")
+            used_indexes.add(port_indexes[label])
     for label in sorted(ioports.keys()):
         if label in port_indexes:
             continue
