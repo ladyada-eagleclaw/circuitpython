@@ -6,6 +6,9 @@ CIRCUITPY_BUILD_EXTENSIONS = ["hex"]
 USB_VID = 0x1209
 USB_PID = 0x000C
 
+# UNA reserves the first three 100 MiB volumes for updates, system files and the GUI.
+EMMC_USER_START_BLOCK = 614400
+
 [pins]
 SCL = "A5"
 SDA = "D5"
@@ -15,3 +18,10 @@ GPS_POWER = "G12"
 BUZZER = "C5"
 BUZZER_EN1 = "A4"
 BUZZER_EN2 = "A8"
+EMMC_CLK = "B10"
+EMMC_CMD = "A9"
+EMMC_DAT0 = "E12"
+EMMC_DAT1 = "E11"
+EMMC_DAT2 = "B11"
+EMMC_DAT3 = "A10"
+EMMC_POWER = "M12"

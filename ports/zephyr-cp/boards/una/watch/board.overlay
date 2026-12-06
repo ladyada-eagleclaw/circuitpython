@@ -3,6 +3,10 @@
 #include <zephyr/dt-bindings/pwm/pwm.h>
 
 / {
+	chosen {
+		circuitpython,emmc = &sdmmc1;
+	};
+
 	buzzer-pwm {
 		compatible = "circuitpython,fixed-pwm";
 		gpios = <&gpiob 8 GPIO_ACTIVE_HIGH>;

@@ -1601,6 +1601,10 @@ def zephyr_dts_to_cp_board(board_id, portdir, builddir, zephyrbuilddir, mpconfig
         if name in chosen_props
     ]
 
+    # When the HCI controller is on SPI, its host transport owns that bus.
+    hci = chosen2path.get("zephyr,bt-hci")
+    hci_bus = hci.parent if hci is not None else None
+
     # A board either routes its I2C, SPI and UART buses with iobroker (nRF
     # boards with routable instances) or has only fixed buses from the
     # devicetree.
@@ -1671,6 +1675,7 @@ def zephyr_dts_to_cp_board(board_id, portdir, builddir, zephyrbuilddir, mpconfig
             for labels in instances
             if labels[0] not in iobroker_labels
             and device_tree.label2node[labels[0]] not in console_nodes
+            and not (driver == "spi" and device_tree.label2node[labels[0]] is hci_bus)
         ]
         main = None
         if uses_iobroker and bus is not None:
@@ -1779,6 +1784,20 @@ static MP_DEFINE_CONST_FUN_OBJ_0({function_object}, {c_function_name});""".lstri
     # instances with fixed devicetree pins are only usable when the requested
     # pins match their state.
     board_info["pwmio"] = pwm_nrfx or pwm_emul or pwm_fixed
+
+    emmc_defines = []
+    if "circuitpython,emmc" in chosen2path:
+        fields = ("CLK", "CMD", "DAT0", "DAT1", "DAT2", "DAT3", "POWER")
+        for field in fields:
+            name = f"EMMC_{field}"
+            pin = _board_pin_named(board_names, name)
+            if pin is None:
+                raise RuntimeError(f"Missing board pin {name} for native eMMC")
+            emmc_defines.append(f"#define {name}_PIN (&pin_{pin_object_of[pin]})")
+        first_block = mpconfigboard.get("EMMC_USER_START_BLOCK", 0)
+        emmc_defines.append(f"#define EMMC_USER_START_BLOCK ({first_block}U)")
+        board_info["emmcio"] = True
+    emmc_defines = "\n".join(emmc_defines)
 
     iobroker_includes = """
 #include <zephyr/device.h>
@@ -2093,6 +2112,7 @@ static mii_ethernet_obj_t ethernet_obj;
 {status_neopixel}
 {status_neopixel_power}
 {board_bus_defines}
+{emmc_defines}
 {status_dotstar}
         """
     if not header.exists() or header.read_text() != new_header_content:

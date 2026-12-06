@@ -45,8 +45,8 @@ static void check_for_deinit(emmcio_emmc_obj_t *self) {
 //|
 //|         :param ~microcontroller.Pin clock: the card's CLK pin
 //|         :param ~microcontroller.Pin command: the card's CMD pin
-//|         :param ~microcontroller.Pin data: the card's DAT0 pin. The bus is
-//|           1-bit, so this is a single pin.
+//|         :param ~microcontroller.Pin data: the card's DAT0 pin. On a native
+//|           four-bit bus the board also supplies DAT1, DAT2 and DAT3.
 //|         :param ~microcontroller.Pin reset: the card's RST_n pin, if the board
 //|           wires one
 //|         :param ~microcontroller.Pin vccq: a pin gating the card's I/O rail,
@@ -59,13 +59,17 @@ static void check_for_deinit(emmcio_emmc_obj_t *self) {
 //|         :raises ValueError: if the pins are unusable or already in use, or
 //|           if the card is owned by the USB drive.
 //|         :raises OSError: if the card does not come up. ``emmcio failure: n``
-//|           names the MMC command that did not answer (``8`` being the
+//|           carries a negative driver error on Zephyr. On nRF it names
+//|           the MMC command that did not answer (``8`` being the
 //|           extended CSD), and ``high_speed failure: n`` how far the switch
 //|           got: ``0`` the card does not advertise 52 MHz, ``1`` no CMD6
 //|           response, ``2`` the card never released DAT0, ``3`` it never came
 //|           back to the transfer state, ``4`` the EXT_CSD readback did not
 //|           take, ``5`` the 32 MHz smoke test failed, ``7`` the card rejected
 //|           HS_TIMING.
+//|
+//|         On UNA Watch, block zero starts the factory user volume, after
+//|         the 300 MiB reserved for boot, system and GUI resources.
 //|
 //|         Mount the card's filesystem::
 //|
