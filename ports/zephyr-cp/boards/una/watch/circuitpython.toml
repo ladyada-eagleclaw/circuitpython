@@ -9,3 +9,9 @@ USB_PID = 0x000C
 [pins]
 SCL = "A5"
 SDA = "D5"
+GPS_TX = "K2"
+GPS_RX = "L1"
+GPS_POWER = "G12"
+BUZZER = "C5"
+BUZZER_EN1 = "A4"
+BUZZER_EN2 = "A8"

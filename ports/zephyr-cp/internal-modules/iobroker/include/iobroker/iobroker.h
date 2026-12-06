@@ -60,10 +60,9 @@
 #endif
 
 // PWM channel allocation (iobroker_pwm_channel_allocate()) is available with
-// nRF runtime routing (src/nordic/nrf/) and with the emulated PWM on
-// native_sim (src/emul/). Without it the PWM channel functions report
-// -ENOSYS.
-#if IOBROKER_ROUTING || defined(CONFIG_PWM_ADAFRUIT_EMUL)
+// nRF runtime routing, the emulated PWM on native_sim, and boards with a
+// fixed PWM route. Without one the PWM channel functions report -ENOSYS.
+#if IOBROKER_ROUTING || defined(CONFIG_PWM_ADAFRUIT_EMUL) || defined(CONFIG_IOBROKER_FIXED_PWM)
 #define IOBROKER_PWM_CHANNELS 1
 #else
 #define IOBROKER_PWM_CHANNELS 0

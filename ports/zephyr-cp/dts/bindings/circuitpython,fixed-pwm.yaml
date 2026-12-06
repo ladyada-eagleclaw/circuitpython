@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Adafruit Industries LLC
+# SPDX-License-Identifier: MIT
+
+description: |
+  A CircuitPython PWMOut pin wired to a dedicated PWM controller. The
+  controller's default pinctrl state must contain only this output. Use
+  zephyr,deferred-init on the controller so the pad stays available as GPIO.
+
+compatible: "circuitpython,fixed-pwm"
+
+include: base.yaml
+
+properties:
+  gpios:
+    type: phandle-array
+    required: true
+    description: GPIO pad carrying the PWM output.
+
+  pwms:
+    type: phandle-array
+    required: true
+    description: Dedicated PWM channel, with normal polarity.

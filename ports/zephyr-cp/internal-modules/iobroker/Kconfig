@@ -20,6 +20,13 @@ config IOBROKER_ANALOG_MAX_PINS
 	  Size of the registry of pads claimed for analog use (ADC inputs via
 	  iobroker_adc_allocate(), DAC outputs via iobroker_dac_allocate()).
 
+config IOBROKER_FIXED_PWM
+	def_bool DT_HAS_CIRCUITPYTHON_FIXED_PWM_ENABLED && PWM_STM32
+	select PINCTRL_NON_STATIC
+	help
+	  Allocate the dedicated PWM outputs described by the board's fixed
+	  routes and restore the controller pinmux when a pin is reused.
+
 choice IOBROKER_PACKAGE
 	prompt "SoC package pin map"
 	help

@@ -1432,6 +1432,7 @@ def zephyr_dts_to_cp_board(board_id, portdir, builddir, zephyrbuilddir, mpconfig
     pinctrl_nrf = False
     pwm_nrfx = False
     pwm_emul = False
+    pwm_fixed = False
     if config_present:
         for line in config.read_text().splitlines():
             if line.startswith("CONFIG_PINCTRL_NRF="):
@@ -1449,6 +1450,8 @@ def zephyr_dts_to_cp_board(board_id, portdir, builddir, zephyrbuilddir, mpconfig
                 # The emulated PWM controllers on native_sim (pwm_emul
                 # module), which iobroker allocates pwmio channels on too.
                 pwm_emul = line.strip().endswith("=y")
+            elif line.startswith("CONFIG_IOBROKER_FIXED_PWM="):
+                pwm_fixed = line.strip().endswith("=y")
     board_info["neopixel_write"] = pwm_nrfx
     standard_bus_pins = _standard_bus_pins(board_names)
     stemma_i2c_pins = _named_pins(board_names, STEMMA_I2C_PINS)
@@ -1775,7 +1778,7 @@ static MP_DEFINE_CONST_FUN_OBJ_0({function_object}, {c_function_name});""".lstri
     # all-disconnected pinctrl can be routed to arbitrary pins at runtime;
     # instances with fixed devicetree pins are only usable when the requested
     # pins match their state.
-    board_info["pwmio"] = pwm_nrfx or pwm_emul
+    board_info["pwmio"] = pwm_nrfx or pwm_emul or pwm_fixed
 
     iobroker_includes = """
 #include <zephyr/device.h>

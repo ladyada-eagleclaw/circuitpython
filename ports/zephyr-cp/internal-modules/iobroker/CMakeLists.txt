@@ -40,6 +40,9 @@ endif()
 zephyr_library_sources_ifdef(CONFIG_PWM_ADAFRUIT_EMUL
   src/emul/iobroker_pwm.c
 )
+zephyr_library_sources_ifdef(CONFIG_IOBROKER_FIXED_PWM
+  src/iobroker_fixed_pwm.c
+)
 # Private headers shared by the core and the vendor implementations.
 zephyr_library_include_directories(src)
 

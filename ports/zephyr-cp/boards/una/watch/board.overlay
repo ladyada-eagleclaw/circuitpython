@@ -1,5 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 #include "../../../app.overlay"
+#include <zephyr/dt-bindings/pwm/pwm.h>
+
+/ {
+	buzzer-pwm {
+		compatible = "circuitpython,fixed-pwm";
+		gpios = <&gpiob 8 GPIO_ACTIVE_HIGH>;
+		pwms = <&pwm16 1 PWM_HZ(4000) PWM_POLARITY_NORMAL>;
+	};
+};
 
 &flash0 {
 	partitions {
@@ -17,4 +26,8 @@
 			reg = <0x3f8000 DT_SIZE_K(32)>;
 		};
 	};
+};
+
+&pwm16 {
+	zephyr,deferred-init;
 };
