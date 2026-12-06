@@ -313,7 +313,8 @@ static bool zephyr_display_refresh_area(zephyr_display_display_obj_t *self, cons
             .width = width,
             .height = height,
             .pitch = width,
-            .frame_incomplete = false,
+            // Let a buffered panel latch this area after its final row chunk.
+            .frame_incomplete = j + 1 < subrectangles,
         };
 
         int err = display_write(self->device, subrectangle.x1, subrectangle.y1, &desc, buffer);
